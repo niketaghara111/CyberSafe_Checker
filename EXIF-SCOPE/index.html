@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#0a192f">
+
+<meta name="description" content="EXIF SCOPE - Image Metadata and Digital Forensics Analyzer">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EXIF SCOPE | Image Metadata Analyzer</title>
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- LEAFLET MAP CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            EXIF <span>SCOPE</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            LOCAL ANALYSIS
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="tag">DIGITAL FORENSICS TOOL</p>
+
+                <h1>
+                    IMAGE METADATA
+                    <span>ANALYZER</span>
+                </h1>
+
+                <p class="description">
+                    Extract image metadata, camera information,
+                    GPS coordinates and digital forensic details.
+                </p>
+
+                <a href="#analyzer" class="primary-btn">
+                    START ANALYSIS →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             IMAGE ANALYZER SECTION
+        ====================================== -->
+
+        <section class="analyzer-section" id="analyzer">
+
+            <div class="section-heading">
+
+                <p class="tag">ANALYSIS MODULE</p>
+
+                <h2>Upload Your Image</h2>
+
+                <p>
+                    Choose an image to inspect its metadata.
+                </p>
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="upload-box" id="dropZone">
+
+                <div class="upload-icon">📁</div>
+
+                <h3>Drag & Drop Your Image</h3>
+
+                <p>or browse files from your device</p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/tiff,image/webp"
+                    hidden
+                >
+
+                <button
+                    class="primary-btn"
+                    id="browseBtn"
+                    type="button"
+                >
+                    BROWSE IMAGE
+                </button>
+
+                <p class="small-text">
+                    Supported: JPG, JPEG, PNG, TIFF, WEBP
+                </p>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div id="previewContainer" hidden>
+
+                <h3>Image Preview</h3>
+
+                <img
+                    id="imagePreview"
+                    alt="Selected image preview"
+                >
+
+                <p id="fileInfo"></p>
+
+            </div>
+
+
+            <!-- METADATA RESULTS -->
+
+            <div id="resultContainer" hidden>
+
+                <h3>Metadata Results</h3>
+
+                <pre id="metadataOutput"></pre>
+
+            </div>
+
+
+            <!-- =====================================
+                 GPS LOCATION ANALYZER
+            ====================================== -->
+
+            <section id="gpsContainer" hidden>
+
+                <div class="gps-heading">
+
+                    <p class="tag">GEOLOCATION FORENSICS</p>
+
+                    <h2>GPS Location Analysis</h2>
+
+                </div>
+
+
+                <div class="gps-status" id="gpsStatus">
+                    Checking GPS metadata...
+                </div>
+
+
+                <div class="gps-details">
+
+                    <div class="gps-card">
+
+                        <h3>Latitude</h3>
+
+                        <p id="gpsLatitude">
+                            Not Available
+                        </p>
+
+                    </div>
+
+
+                    <div class="gps-card">
+
+                        <h3>Longitude</h3>
+
+                        <p id="gpsLongitude">
+                            Not Available
+                        </p>
+
+                    </div>
+
+
+                    <div class="gps-card">
+
+                        <h3>Altitude</h3>
+
+                        <p id="gpsAltitude">
+                            Not Available
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GPS MAP -->
+
+                <div id="gpsMapSection" hidden>
+
+                    <h3>Location Map</h3>
+
+                    <p class="gps-notice">
+                        Loading the map sends map requests to the
+                        external map provider. Only load it if you agree.
+                    </p>
+
+                    <button
+                        id="loadMapBtn"
+                        class="primary-btn"
+                        type="button"
+                    >
+                        LOAD LOCATION MAP
+                    </button>
+
+                    <div id="gpsMap" hidden></div>
+
+                    <a
+                        id="googleMapsLink"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open Location in Google Maps →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =====================================
+             FEATURES SECTION
+        ====================================== -->
+
+        <section class="features" id="about">
+
+            <div class="section-heading">
+
+                <p class="tag">CORE CAPABILITIES</p>
+
+                <h2>Forensic Analysis Features</h2>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    <h3>📷 Camera Details</h3>
+
+                    <p>
+                        Inspect camera manufacturer and model.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>📍 GPS Analysis</h3>
+
+                    <p>
+                        Inspect GPS coordinates when available.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>🕒 Date & Time</h3>
+
+                    <p>
+                        Inspect available image timestamps.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <h3>🔐 SHA-256 Hash</h3>
+
+                    <p>
+                        Calculate image file integrity hash.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         PHASE 6 - DIGITAL FORENSICS MODULE
+    ====================================== -->
+
+    <section id="forensicsContainer">
+
+        <div class="section-heading">
+
+            <p class="tag">DIGITAL EVIDENCE ANALYSIS</p>
+
+            <h2>Forensic Integrity Analyzer</h2>
+
+            <p>
+                Verify file integrity and inspect raw metadata.
+            </p>
+
+        </div>
+
+
+        <div class="forensic-grid">
+
+            <!-- SHA-256 HASH GENERATOR -->
+
+            <div class="forensic-card">
+
+                <h3>🔐 SHA-256 Hash Generator</h3>
+
+                <p>
+                    Generate SHA-256 hash of the selected image.
+                </p>
+
+                <button
+                    id="generateHashBtn"
+                    class="primary-btn"
+                    type="button"
+                >
+                    GENERATE HASH
+                </button>
+
+
+                <div class="hash-result">
+
+                    <p>SHA-256:</p>
+
+                    <code id="hashOutput">
+                        No hash generated
+                    </code>
+
+                    <button
+                        id="copyHashBtn"
+                        type="button"
+                    >
+                        COPY HASH
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILE INTEGRITY VERIFICATION -->
+
+            <div class="forensic-card">
+
+                <h3>🛡️ File Integrity Verification</h3>
+
+                <p>
+                    Compare the current image with a previously
+                    generated hash.
+                </p>
+
+                <input
+                    type="text"
+                    id="compareHashInput"
+                    placeholder="Paste original SHA-256 hash"
+                >
+
+                <button
+                    id="verifyHashBtn"
+                    class="primary-btn"
+                    type="button"
+                >
+                    VERIFY INTEGRITY
+                </button>
+
+                <p id="integrityResult">
+                    Waiting for verification...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RAW METADATA VIEWER -->
+
+        <div class="forensic-card raw-card">
+
+            <h3>📋 Raw EXIF Metadata Viewer</h3>
+
+            <p>
+                Inspect the complete metadata extracted from the image.
+            </p>
+
+            <button
+                id="viewRawBtn"
+                class="primary-btn"
+                type="button"
+            >
+                VIEW RAW METADATA
+            </button>
+
+            <pre id="rawMetadataOutput">
+No metadata loaded.
+            </pre>
+
+            <button
+                id="downloadJsonBtn"
+                class="primary-btn"
+                type="button"
+            >
+                DOWNLOAD JSON REPORT
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             PHASE 7 - PDF REPORT GENERATOR
+        ====================================== -->
+
+        <div class="forensic-card report-card">
+
+            <h3>📄 Professional Forensic Report</h3>
+
+            <p>
+                Generate a professional PDF report containing
+                image evidence, metadata, GPS and SHA-256 details.
+            </p>
+
+            <button
+                id="generatePDFBtn"
+                class="primary-btn"
+                type="button"
+            >
+                GENERATE PDF REPORT
+            </button>
+
+            <p id="pdfStatus" aria-live="polite">
+                Ready to generate report.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <p>
+            EXIF SCOPE | Digital Forensics Educational Project
+        </p>
+
+        <p>
+            Privacy First • Local Image Analysis
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT LIBRARIES
+         IMPORTANT: LOAD BEFORE APP.JS
+    ====================================== -->
+
+    <!-- EXIF METADATA LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+
+
+    <!-- LEAFLET MAP LIBRARY -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+    <!-- PDF GENERATION LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+
+    <!-- MAIN APPLICATION JAVASCRIPT -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

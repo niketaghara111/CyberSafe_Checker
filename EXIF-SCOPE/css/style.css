@@ -1,0 +1,516 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #ffffff;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background: #0d1525;
+    border-bottom: 1px solid #1c2a40;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00d9ff;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #bdc8d8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00d9ff;
+}
+
+.status {
+    color: #00e6a0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #00e6a0;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: radial-gradient(
+        circle at 80% 40%,
+        #12354a,
+        #080d18 60%
+    );
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    color: #00d9ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    display: block;
+    color: #00d9ff;
+}
+
+.description {
+    color: #aab7c9;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #00c8e8;
+    color: #06101b;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #65eaff;
+}
+
+.analyzer-section,
+.features {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading p:last-child {
+    color: #9aa9bb;
+}
+
+.upload-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    padding: 55px 20px;
+    border: 2px dashed #17647b;
+    border-radius: 14px;
+    background: #101a2a;
+}
+
+.upload-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.upload-box h3 {
+    margin-bottom: 12px;
+}
+
+.upload-box p {
+    color: #aab7c9;
+    margin-bottom: 20px;
+}
+
+.small-text {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #101a2a;
+    border: 1px solid #23344c;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #aab7c9;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#previewContainer,
+#resultContainer {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #101a2a;
+    border-radius: 10px;
+}
+
+#imagePreview {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+}
+
+#metadataOutput {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #00d9ff;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #0d1525;
+    color: #9aa9bb;
+    line-height: 2;
+    font-size: 13px;
+}
+
+
+/* =================================
+   METADATA RESULTS DESIGN
+================================= */
+
+#resultContainer {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #101a2a;
+    border: 1px solid #23344c;
+    border-radius: 12px;
+}
+
+#resultContainer h3 {
+    color: #00d9ff;
+    margin-bottom: 20px;
+}
+
+#metadataOutput {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: #c7eaff;
+    background: #080d18;
+    border: 1px solid #263b54;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#previewContainer h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+#fileInfo {
+    color: #9fb4cc;
+    text-align: center;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   GPS LOCATION ANALYZER
+================================= */
+
+#gpsContainer {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #101a2a;
+    border: 1px solid #23344c;
+    border-radius: 12px;
+}
+
+.gps-heading {
+    margin-bottom: 25px;
+}
+
+.gps-heading h2 {
+    color: #00d9ff;
+    font-size: 27px;
+}
+
+.gps-status {
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #17283b;
+    border-radius: 7px;
+    color: #00d9ff;
+}
+
+.gps-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.gps-card {
+    padding: 20px;
+    background: #080d18;
+    border: 1px solid #263b54;
+    border-radius: 9px;
+}
+
+.gps-card h3 {
+    font-size: 13px;
+    color: #9fb4cc;
+    margin-bottom: 12px;
+}
+
+.gps-card p {
+    color: #00d9ff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#gpsMap {
+    height: 350px;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.gps-notice {
+    color: #aab7c9;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+#googleMapsLink {
+    display: inline-block;
+    margin-top: 20px;
+    color: #00d9ff;
+    text-decoration: none;
+}
+
+#googleMapsLink:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+    .gps-details {
+        grid-template-columns: 1fr;
+    }
+
+    #gpsContainer {
+        margin: 20px 10px;
+        padding: 18px;
+    }
+
+    #gpsMap {
+        height: 280px;
+    }
+
+}
+
+
+/* =====================================
+   PHASE 6 - FORENSIC ANALYZER
+===================================== */
+
+#forensicsContainer {
+    padding: 65px 8%;
+    background: #080d18;
+}
+
+.forensic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.forensic-card {
+    background: #101a2a;
+    border: 1px solid #23344c;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.forensic-card h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+.forensic-card p {
+    color: #aab7c9;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.hash-result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #080d18;
+    border-radius: 8px;
+}
+
+.hash-result code {
+    display: block;
+    color: #00e6a0;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+#copyHashBtn {
+    background: #263b54;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+#compareHashInput {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #080d18;
+    color: white;
+    border: 1px solid #263b54;
+    border-radius: 6px;
+}
+
+#integrityResult {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.raw-card {
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+#rawMetadataOutput {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    max-height: 450px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #080d18;
+    border: 1px solid #263b54;
+    border-radius: 8px;
+    color: #00e6a0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+
+    #forensicsContainer {
+        padding: 45px 5%;
+    }
+
+    .forensic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .forensic-card {
+        padding: 18px;
+    }
+
+}
+
+/* PDF REPORT CARD */
+
+.report-card {
+    margin-top: 20px;
+    padding: 25px;
+    border: 1px solid rgba(0, 220, 255, 0.25);
+    border-radius: 12px;
+    background: rgba(15, 30, 50, 0.85);
+}
+
+.report-card h3 {
+    color: #00d9ff;
+    margin-bottom: 12px;
+}
+
+.report-card p {
+    color: #b8c7d9;
+    line-height: 1.6;
+}
+
+#generatePDFBtn {
+    margin-top: 15px;
+    width: 100%;
+}
+
+#pdfStatus {
+    margin-top: 12px;
+    font-size: 14px;
+}
